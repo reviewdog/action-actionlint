@@ -29,8 +29,11 @@ case "${OS_NAME}" in
     curl -sSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.darwin.${CPU_ARCH}.tar.xz" | tar -xJf - --strip-components=1 -C "${INSTALL_DIR}" "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
     ;;
   *) # windows
+    # unzip is not available on recent Windows runner images.
+    # Use the bsdtar bundled with Windows, which can extract zip archives.
+    cd "${INSTALL_DIR}"
     curl -sSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.zip" -o shellcheck.zip
-    unzip shellcheck.zip -d "${INSTALL_DIR}"
+    "$(cygpath -u "${SYSTEMROOT}")/System32/tar.exe" -xf shellcheck.zip
     rm shellcheck.zip
     ;;
 esac
