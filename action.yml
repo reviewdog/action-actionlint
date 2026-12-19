@@ -51,7 +51,7 @@ inputs:
     required: false
 runs:
   using: "docker"
-  image: 'docker://ghcr.io/reviewdog/action-actionlint:v1.85.2@sha256:42b5162414c96503b198cb76ffabc3c310af9906e989b17723dc903e974bd66c'
+  image: 'docker://ghcr.io/reviewdog/action-actionlint:v1.85.3@sha256:69f3660ab81a2d1d4886355dc31e21c24387eb49508c81ef75475f654315848d'
   entrypoint: /entrypoint.sh
 branding:
   color: red
